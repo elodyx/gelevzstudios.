@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>gelevzstudios Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Cormorant Garamond', serif;}
+html, body{height:100%; overflow-x:hidden;}
+body{
+  min-height:100vh;
+  background: radial-gradient(circle at 50% 50%, #f3e6d8, #6b4a32 60%, #2e1a10);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color:white;
+}
+section{min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px; text-align:center;}
+.brand{font-family:"Times New Roman", serif; font-size:clamp(48px,10vw,96px); cursor:pointer; margin-bottom:40px;}
+.formBox{
+  width:100%; max-width:400px; padding:25px; border-radius:30px;
+  background:rgba(255,255,255,0.15); backdrop-filter:blur(20px);
+  display:flex; flex-direction:column; gap:12px;
+}
+.formBox input, .formBox textarea{
+  border:none; padding:10px 14px; border-radius:20px;
+  background:rgba(255,255,255,0.15); color:white; font-size:16px; outline:none;
+}
+.formBox textarea{resize:none; height:90px;}
+.formBox button{
+  padding:14px; border:none; border-radius:40px;
+  background:white; color:#6b4a32; font-size:16px; cursor:pointer; transition:.25s;
+}
+.formBox button:hover{transform:scale(1.05); box-shadow:0 0 20px rgba(255,255,255,0.8);}
+.thankSection{font-size:clamp(24px,5vw,36px); max-width:900px;}
+@media (max-width:768px){.formBox input, .formBox textarea{font-size:15px;} .formBox button{font-size:15px;}}
+@media (max-width:480px){.formBox input, .formBox textarea{font-size:14px;} .formBox button{font-size:14px;}}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section>
+  <div class="brand" onclick="scrollToForm()">gelevzstudios.</div>
+</section>
+
+<!-- CONTACT FORM -->
+<section>
+  <form class="formBox" id="contactForm">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="text" name="surname" placeholder="Surname" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <textarea name="message" placeholder="Description" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<!-- THANK YOU -->
+<section id="thankYouSection">
+  <div class="thankSection">
+    Thank you for your early PR application! We will be in contact shortly.
+  </div>
+</section>
+
+<script>
+function scrollToForm(){
+  document.querySelectorAll("section")[1].scrollIntoView({behavior:"smooth"});
+}
+
+/* EMAILJS INIT */
+emailjs.init("CdLUAgKTkexugyYHP"); // your public key
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const form = this;
+
+  // 1️⃣ Send application to gelevzstudios
+  emailjs.sendForm(
+    "service_4ga8pa2",      // your Service ID
+    "template_gnn5c4l",     // your Admin Template ID
+    form
+  )
+  .then(() => {
+    // 2️⃣ Send auto-reply to applicant
+    return emailjs.sendForm(
+      "service_4ga8pa2",    // same Service ID
+      "template_vmko38o",    // your Auto-reply Template ID
+      form
+    );
+  })
+  .then(() => {
+    // Scroll to thank you
+    document.getElementById("thankYouSection").scrollIntoView({behavior:"smooth"});
+    form.reset();
+  })
+  .catch((error) => {
+    console.error("EMAILJS ERROR:", error);
+    alert(error.text || JSON.stringify(error));
+  });
+});
+</script>
+
+</body>
+</html>
